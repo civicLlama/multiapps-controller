@@ -13,5 +13,7 @@
     "plan": "test-plan",
     "serviceAlternatives": ["alternative-label"]
     },
-  "existingServiceOfferings" : ["alternative-label"]
+  "existingServiceOfferings" : {
+    "alternative-label": ["test-plan"]
+  }
 }
