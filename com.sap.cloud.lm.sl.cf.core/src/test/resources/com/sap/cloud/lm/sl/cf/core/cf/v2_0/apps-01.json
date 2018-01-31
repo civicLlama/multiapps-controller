@@ -20,14 +20,12 @@
       "MTA_METADATA={\"id\":\"com.sap.xs2.test\",\"version\":\"0.1.0\"}",
       "MTA_MODULE_METADATA={\"name\":\"foo\"}",
       "MTA_MODULE_PROVIDED_DEPENDENCIES=[\"foo\"]",
-      "MTA_SERVICES=[\"bar\"]"
+      "MTA_SERVICES=[]"
     ],
     "instances": 0,
     "memory": 0,
     "runningInstances": 0,
-    "services": [
-      "bar"
-    ],
+    "services": [],
     "staging": {},
     "uris": [
       "foo.cfapps.neo.ondemand.com/test"
