@@ -30,5 +30,7 @@ resources:
   - name: plugins
     type: configuration
   - name: baz
+    requires:
+      - name: bar
     properties:
       other: ~{bar/other}
