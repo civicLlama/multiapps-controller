@@ -2,31 +2,37 @@
   "mtas": [
     {
       "metadata": {
-        "id": "com.sap.example.mta",
+        "id": "quux",
         "version": "0.0.0-unknown"
       },
       "modules": [
         {
-          "moduleName": "foo",
-          "appName": "foo",
+          "moduleName": "mta-module-1",
+          "appName": "mta-application-1",
           "services": [],
-          "providedDependencyNames": []
+          "providedDependencyNames": [
+            "mta-provided-dependency-1",
+            "mta-provided-dependency-2"
+          ]
         },
         {
-          "moduleName": "bar",
-          "appName": "bar",
-          "services": [],
-          "providedDependencyNames": []
-        },
-        {
-          "moduleName": "baz",
-          "appName": "baz",
-          "services": [],
+          "moduleName": "mta-module-2",
+          "appName": "mta-application-2",
+          "services": [
+            "service-1",
+            "service-2"
+          ],
           "providedDependencyNames": []
         }
       ],
-      "services": []
+      "services": [
+        "service-1",
+        "service-2"
+      ]
     }
   ],
-  "standaloneApps": []
+  "standaloneApps": [
+    "standalone-application-1",
+    "standalone-application-2"
+  ]
 }
