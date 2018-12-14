@@ -1,7 +1,5 @@
     {
-        "archiveFileLocations": [
-          "process-archive-step-test-1.mtar"
-        ],
+		"archiveFileLocation": "process-archive-step-test-1.mtar",
         "expectedModules": [
             "test-module2", "test-module1"
         ],
