@@ -1,49 +1,93 @@
 {
-  "modules2": [
+  "schemaVersion": "2.0.0",
+  "id": "com.sap.test",
+  "version": "1.0",
+  "modules": [
     {
-      "requiredDependencies2": [],
-      "providedDependencies2": [
-        {
-          "isPublic": true,
-          "name": "foo",
-          "properties": {}
-        }
-      ],
+      "name": "foo",
+      "type": "foo",
+      "properties": {},
       "parameters": {
         "host": "com-sap-test-foo"
       },
-      "name": "foo",
-      "type": "foo",
-      "properties": {}
-    },
-    {
-      "requiredDependencies2": [],
-      "providedDependencies2": [
+      "requiredDependencies": [],
+      "providedDependencies": [
         {
+          "name": "foo",
           "isPublic": true,
-          "name": "bar",
-          "properties": {}
+          "properties": {},
+          "parameters": {},
+          "propertiesMetadata": {
+            "metadata": {}
+          },
+          "parametersMetadata": {
+            "metadata": {}
+          },
+          "majorSchemaVersion": 2
         }
       ],
+      "propertiesMetadata": {
+        "metadata": {}
+      },
+      "parametersMetadata": {
+        "metadata": {}
+      },
+      "majorSchemaVersion": 2
+    },
+    {
+      "name": "bar",
+      "type": "bar",
+      "properties": {},
       "parameters": {
         "domain": "com.sap.test.foo"
       },
-      "name": "bar",
-      "type": "bar",
-      "properties": {}
+      "requiredDependencies": [],
+      "providedDependencies": [
+        {
+          "name": "bar",
+          "isPublic": true,
+          "properties": {},
+          "parameters": {},
+          "propertiesMetadata": {
+            "metadata": {}
+          },
+          "parametersMetadata": {
+            "metadata": {}
+          },
+          "majorSchemaVersion": 2
+        }
+      ],
+      "propertiesMetadata": {
+        "metadata": {}
+      },
+      "parametersMetadata": {
+        "metadata": {}
+      },
+      "majorSchemaVersion": 2
     }
   ],
-  "resources2": [
+  "resources": [
     {
+      "name": "baz",
+      "properties": {},
       "parameters": {
         "host": ".com.sap.test.foo"
       },
-      "name": "baz",
-      "properties": {}
+      "isActive": true,
+      "isOptional": false,
+      "propertiesMetadata": {
+        "metadata": {}
+      },
+      "parametersMetadata": {
+        "metadata": {}
+      },
+      "requiredDependencies": [],
+      "majorSchemaVersion": 2
     }
   ],
   "parameters": {},
-  "schemaVersion": "2.0.0",
-  "id": "com.sap.test",
-  "version": "1.0"
+  "parametersMetadata": {
+    "metadata": {}
+  },
+  "majorSchemaVersion": 2
 }
