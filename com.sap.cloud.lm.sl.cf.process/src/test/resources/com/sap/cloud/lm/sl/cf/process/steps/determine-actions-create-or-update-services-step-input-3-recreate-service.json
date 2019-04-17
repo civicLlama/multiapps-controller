@@ -1,5 +1,6 @@
 {
 	"service": {
+	    "resourceName": "service-1",
 		"name": "service-1",
 		"label": "label-1",
 		"plan": "plan-3",
@@ -11,5 +12,6 @@
 		"plan": "plan-3",
 		"tags": []
 	},
-	"shouldRecreateService": true
+	"shouldRecreateService": true,
+	"shouldDeleteServices": true
 }
