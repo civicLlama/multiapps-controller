@@ -1,4 +1,4 @@
-package com.sap.cloud.lm.sl.cf.process.util.certficate_checker;
+package com.sap.cloud.lm.sl.cf.process.util;
 
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -13,32 +13,30 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 
-import com.sap.cloud.lm.sl.cf.core.util.ApplicationConfiguration;
 import com.sap.cloud.lm.sl.cf.process.Constants;
-import com.sap.cloud.lm.sl.cf.process.util.verifier.Verifier;
 import com.sap.cloud.lm.sl.common.SLException;
 
-public class DefaultMtaCertificateCheckerTest {
+public class JarSignatureOperationsTest {
 
     private static final String SYMANTEC_SUBJECT_DN = "CN=Symantec Class 3 SHA256 Code Signing CA, OU=Symantec Trust Network, O=Symantec Corporation, C=US";
     private static final String SYMANTEC_ISSUER_DN = "CN=VeriSign Class 3 Public Primary Certification Authority - G5, OU=\"(c) 2006 VeriSign, Inc. - For authorized use only\", OU=VeriSign Trust Network, O=\"VeriSign, Inc.\", C=US";
     private static final String UNSIGNED_MTAR = "unsigned.mtar";
 
     @Mock
-    private Verifier verifier;
+    private JarSignatureVerifier verifier;
 
     @InjectMocks
-    private DefaultMtaCertificateChecker mtaCertificateChecker;
+    private JarSignatureOperations mtaCertificateChecker;
 
     @BeforeEach
     public void setUp() throws MalformedURLException {
-        mtaCertificateChecker = new DefaultMtaCertificateChecker();
+        mtaCertificateChecker = new JarSignatureOperations();
         MockitoAnnotations.initMocks(this);
     }
 
     @Test
     public void testGetCertificatesCheckWhetherSymantecExists() {
-        List<X509Certificate> providedCertificates = mtaCertificateChecker.readProvidedCertificates(Constants.SYMANTEC_CERTIFICATE_FILE);
+        List<X509Certificate> providedCertificates = mtaCertificateChecker.readCertificates(Constants.SYMANTEC_CERTIFICATE_FILE);
         Assertions.assertEquals(1, providedCertificates.size());
         Assertions.assertEquals(SYMANTEC_SUBJECT_DN, providedCertificates.get(0)
                                                                          .getSubjectDN()
@@ -51,16 +49,16 @@ public class DefaultMtaCertificateCheckerTest {
     @Test
     public void testGetCertificatesWithNullInputStream() {
         SLException exception = Assertions.assertThrows(SLException.class,
-                                                        () -> mtaCertificateChecker.readProvidedCertificates("non-existing-certificate.crt"));
+                                                        () -> mtaCertificateChecker.readCertificates("non-existing-certificate.crt"));
         Assertions.assertEquals("Missing input stream", exception.getMessage());
     }
 
     @Test
     public void testVerifyShouldThrowException() {
         URL resource = getClass().getResource(UNSIGNED_MTAR);
-        List<X509Certificate> certificates = mtaCertificateChecker.readProvidedCertificates(Constants.SYMANTEC_CERTIFICATE_FILE);
-        mtaCertificateChecker.checkCertificates(resource, certificates, ApplicationConfiguration.DEFAULT_CERTIFICATE_CN);
+        List<X509Certificate> certificates = mtaCertificateChecker.readCertificates(Constants.SYMANTEC_CERTIFICATE_FILE);
+        mtaCertificateChecker.checkCertificates(resource, certificates, null);
         Mockito.verify(verifier)
-               .verify(certificates, ApplicationConfiguration.DEFAULT_CERTIFICATE_CN, resource);
+               .verify(resource, certificates, null);
     }
 }
