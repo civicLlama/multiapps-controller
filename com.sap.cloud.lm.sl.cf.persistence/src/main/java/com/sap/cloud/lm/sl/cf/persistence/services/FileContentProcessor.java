@@ -2,22 +2,18 @@ package com.sap.cloud.lm.sl.cf.persistence.services;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.security.NoSuchAlgorithmException;
 
 /**
- * An interface for reading the content of an uploaded file
- *
- * @author i031908
+ * An interface for processing the content of a file.
  *
  */
-public interface FileContentProcessor {
+public interface FileContentProcessor<T> {
 
     /**
-     * Processes the content of an uploaded file.
+     * Process the content of a file.
      *
-     * @param is an input stream representing the file content
-     * @throws Exception
+     * @param inputStream an input stream representing the file content
      */
-    void processFileContent(InputStream is) throws NoSuchAlgorithmException, IOException; // NOPMD
+    T process(InputStream inputStream) throws IOException;
 
 }
