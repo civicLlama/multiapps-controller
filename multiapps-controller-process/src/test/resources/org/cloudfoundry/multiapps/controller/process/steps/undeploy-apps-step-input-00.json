@@ -1,12 +1,24 @@
 {
   "appsToDelete": [
     {
-      "uris": ["https://test-app-db.example.com"],
-      "name": "test-app-db"
+      "name": "test-app-db",
+      "routes": [
+        {
+          "domain": "example.com",
+          "host": "test-app-db",
+          "path": ""
+        }
+      ]
     },
     {
-      "uris": ["https://test-app-ui.example.com"],
-      "name": "test-app-ui"
+      "name": "test-app-ui",
+      "routes": [
+        {
+          "domain": "example.com",
+          "host": "test-app-ui",
+          "path": ""
+        }
+      ]
     }
   ],
   "appRoutesPerApplication": {

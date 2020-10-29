@@ -1,0 +1,44 @@
+{
+  "appsToDelete": [
+    {
+      "name": "test-app-db",
+      "routes": [
+        {
+          "domain": "db.example.com",
+          "host": "",
+          "path": ""
+        }
+      ]
+    },
+    {
+      "name": "test-app-ui",
+      "routes": [
+        {
+          "domain": "ui.example.com",
+          "host": "",
+          "path": ""
+        }
+      ]
+    }
+  ],
+  "appRoutesPerApplication": {
+    "test-app-db": [
+      {
+        "host": "",
+        "domain": {
+          "name": "db.example.com"
+        },
+        "appsUsingRoute": 1
+      }
+    ],
+    "test-app-ui": [
+      {
+        "host": "",
+        "domain": {
+          "name": "ui.example.com"
+        },
+        "appsUsingRoute": 1
+      }
+    ]
+  }
+}

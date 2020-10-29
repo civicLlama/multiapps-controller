@@ -22,11 +22,27 @@
         "git://github.example.com/xs2-java/java-buildpack.git"
       ]
     },
-    "uris": [
-      "abc.cfapps.domain.com",
-      "cba.cfapps.domain.com",
-      "abc.cfapps.domain.moc",
-      "cba.cfapps.domain.moc"
+    "routes": [
+      {
+        "domain": "cfapps.domain.com",
+        "host": "abc",
+        "path" : ""
+      },
+      {
+        "domain": "cfapps.domain.com",
+        "host": "cba",
+        "path" : ""
+      },
+      {
+        "domain": "cfapps.domain.moc",
+        "host": "abc",
+        "path" : ""
+      },
+      {
+        "domain": "cfapps.domain.moc",
+        "host": "cba",
+        "path" : ""
+      }
     ],
     "services": [],
     "env": {
@@ -34,15 +50,10 @@
       "TARGET_RUNTIME": "tomee"
     },
     "moduleName": "foo",
-    "idleUris": [],
+    "idleRoutes": [],
     "bindingParameters": {},
     "tasks": [],
-    "routes": [],
     "serviceKeysToInject": [],
-    "domains": [
-      "cfapps.domain.com",
-      "cfapps.domain.moc"
-    ],
     "restartParameters": {
       "shouldRestartOnVcapAppChange": true,
       "shouldRestartOnVcapServicesChange": true,
