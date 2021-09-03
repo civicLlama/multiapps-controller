@@ -30,6 +30,7 @@ public class UpdateServiceParametersStep extends ServiceStep {
         client.updateServiceParameters(service.getName(), service.getCredentials());
 
         getStepLogger().debug(Messages.SERVICE_UPDATED, service.getName());
+
         return OperationExecutionState.EXECUTING;
     }
 
