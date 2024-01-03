@@ -1,27 +1,26 @@
 package org.cloudfoundry.multiapps.controller.process.steps;
 
+import static java.lang.Boolean.FALSE;
+import static java.lang.Boolean.TRUE;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
-import java.util.UUID;
-
-import org.cloudfoundry.client.v3.Metadata;
+import org.cloudfoundry.multiapps.common.SLException;
 import org.cloudfoundry.multiapps.controller.client.lib.domain.CloudServiceInstanceExtended;
-import org.cloudfoundry.multiapps.controller.client.lib.domain.ImmutableCloudServiceInstanceExtended;
-import org.cloudfoundry.multiapps.controller.process.variables.Variables;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+import org.springframework.http.HttpStatus;
 
-import com.sap.cloudfoundry.client.facade.domain.ImmutableCloudMetadata;
+import com.sap.cloudfoundry.client.facade.CloudOperationException;
+import com.sap.cloudfoundry.client.facade.domain.ServiceOperation;
 
 class UpdateServiceMetadataStepTest extends SyncFlowableStepTest<UpdateServiceMetadataStep> {
 
-    private static final String SERVICE_NAME = "test-service";
-    private static final String METADATA_LABEL = "test-label";
-    private static final String METADATA_LABEL_VALUE = "test-label-value";
-
     @Test
     void testUpdateServiceMetadata() {
-        CloudServiceInstanceExtended serviceToProcess = buildServiceToProcess();
+        CloudServiceInstanceExtended serviceToProcess = buildServiceToProcess(FALSE);
         prepareServiceToProcess(serviceToProcess);
         prepareClient(serviceToProcess);
 
@@ -32,24 +31,60 @@ class UpdateServiceMetadataStepTest extends SyncFlowableStepTest<UpdateServiceMe
                                                      serviceToProcess.getV3Metadata());
     }
 
-    private CloudServiceInstanceExtended buildServiceToProcess() {
-        return ImmutableCloudServiceInstanceExtended.builder()
-                                                    .name(SERVICE_NAME)
-                                                    .metadata(ImmutableCloudMetadata.builder()
-                                                                                    .guid(UUID.randomUUID())
-                                                                                    .build())
-                                                    .v3Metadata(Metadata.builder()
-                                                                        .label(METADATA_LABEL, METADATA_LABEL_VALUE)
-                                                                        .build())
-                                                    .build();
+    @Test
+    void testExceptionIsThrownOnMandatoryServiceMetadataUpdateBadGateway() {
+        CloudServiceInstanceExtended serviceToProcess = buildServiceToProcess(FALSE);
+        prepareServiceToProcess(serviceToProcess);
+        prepareClient(serviceToProcess);
+        throwExceptionOnServiceMetadataUpdate(HttpStatus.BAD_GATEWAY);
+
+        assertThrows(SLException.class, () -> step.execute(execution));
     }
 
-    private void prepareServiceToProcess(CloudServiceInstanceExtended serviceToProcess) {
-        context.setVariable(Variables.SERVICE_TO_PROCESS, serviceToProcess);
+    @Test
+    void testExceptionIsThrownOnMandatoryServiceMetadataUpdateInternalServerError() {
+        CloudServiceInstanceExtended serviceToProcess = buildServiceToProcess(FALSE);
+        prepareServiceToProcess(serviceToProcess);
+        prepareClient(serviceToProcess);
+        throwExceptionOnServiceMetadataUpdate(HttpStatus.INTERNAL_SERVER_ERROR);
+
+        assertThrows(SLException.class, () -> step.execute(execution));
+        assertExecutionStepStatus(RETRY_STEP_EXECUTION_STATUS);
     }
 
-    private void prepareClient(CloudServiceInstanceExtended serviceToProcess) {
-        when(client.getRequiredServiceInstanceGuid(SERVICE_NAME)).thenReturn(serviceToProcess.getGuid());
+    @Test
+    void testExceptionIsNotThrownOnOptionalServiceMetadataUpdateBadGateway() {
+        CloudServiceInstanceExtended serviceToProcess = buildServiceToProcess(TRUE);
+        prepareServiceToProcess(serviceToProcess);
+        prepareClient(serviceToProcess);
+        throwExceptionOnServiceMetadataUpdate(HttpStatus.BAD_GATEWAY);
+
+        step.execute(execution);
+
+        assertExecutionStepStatus(DONE_STEP_EXECUTION_STATUS);
+    }
+
+    @Test
+    void testExceptionIsNotThrownOnOptionalServiceMetadataUpdateInternalServerError() {
+        CloudServiceInstanceExtended serviceToProcess = buildServiceToProcess(TRUE);
+        prepareServiceToProcess(serviceToProcess);
+        prepareClient(serviceToProcess);
+        throwExceptionOnServiceMetadataUpdate(HttpStatus.INTERNAL_SERVER_ERROR);
+
+        step.execute(execution);
+
+        assertExecutionStepStatus(DONE_STEP_EXECUTION_STATUS);
+    }
+
+    @Test
+    void testOperationType() {
+        assertEquals(ServiceOperation.Type.UPDATE, step.getOperationType());
+    }
+
+    private void throwExceptionOnServiceMetadataUpdate(HttpStatus httpStatus) {
+        Mockito.doThrow(new CloudOperationException(httpStatus, "Error occurred"))
+               .when(client)
+               .updateServiceInstanceMetadata(any(), any());
     }
 
     @Override
